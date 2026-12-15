@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INFINITY STUDIOS</title>
+<style>
+:root{--bg:#090d16;--panel:#121a29;--panel2:#182338;--line:#2b3952;--txt:#eef3ff;--muted:#9eacc4;--gold:#d7b56d;--blue:#6e9dff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#17243b 0,#090d16 48%);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+header{padding:25px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:24px;font-weight:900;letter-spacing:2px}.brand span{color:var(--gold)}small,.muted{color:var(--muted)}
+main{max-width:1180px;margin:30px auto;padding:0 18px}.hero{padding:30px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#17243b,#101725);margin-bottom:22px}
+h1{margin:0 0 8px;font-size:30px}h2{margin:0 0 18px}p{line-height:1.8}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
+button,.tab{background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:11px 16px;border-radius:10px;cursor:pointer;font-weight:bold}
+button.primary{background:var(--gold);color:#17130b;border:0}.tab.active{border-color:var(--gold);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.panel,.item{background:rgba(18,26,41,.94);border:1px solid var(--line);border-radius:16px;padding:20px}
+label{display:block;margin:13px 0 6px;color:#cbd6e9;font-size:14px}
+input,textarea,select{width:100%;background:#0b1220;border:1px solid var(--line);border-radius:9px;color:var(--txt);padding:12px;font:inherit}
+textarea{min-height:85px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hidden{display:none}.item h3{margin:0 0 8px;color:var(--gold)}.tag{display:inline-block;border:1px solid var(--line);padding:4px 8px;border-radius:20px;color:var(--muted);font-size:12px;margin:3px}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.notice{background:#19263a;border-right:3px solid var(--gold);padding:12px 15px;border-radius:8px;color:#cbd6e9;margin:15px 0}
+footer{text-align:center;padding:35px;color:var(--muted)}
+@media(max-width:600px){header{padding:18px}.brand{font-size:19px}h1{font-size:24px}}
+</style></head>
+<body>
+<header><div class="brand">INFINITY <span>STUDIOS</span></div><div><small>FOUNDED BY MOHAMED HAITHAM</small></div></header>
+<main>
+<section class="hero"><h1>اصنع عوالمك… واكتب حكاياتها</h1><p class="muted">منصة واحدة لإدارة العوالم والشخصيات والقصص، مع ربط كل شخصية وقصة بالعالم الصحيح.</p></section>
+<nav>
+<button class="tab active" data-tab="universes">العوالم</button>
+<button class="tab" data-tab="characters">الشخصيات</button>
+<button class="tab" data-tab="stories">القصص</button>
+</nav>
+<section id="universes" class="view">
+<div class="panel"><h2>إضافة عالم جديد</h2>
+<form id="universeForm" class="grid">
+<div><label>اسم العالم *</label><input name="name" required placeholder="مثال: Night Avenger Universe"></div>
+<div><label>الاسم المختصر</label><input name="code" placeholder="مثال: NAU"></div>
+<div><label>نوع العالم</label><select name="genre"><option>أبطال خارقون</option><option>خيال علمي</option><option>فانتازيا</option><option>جريمة وغموض</option><option>عالم مختلط</option></select></div>
+<div><label>صورة أو رابط الشعار</label><input name="image" placeholder="رابط صورة اختياري"></div>
+<div style="grid-column:1/-1"><label>وصف العالم</label><textarea name="description" placeholder="اكتب نبذة عن العالم وقواعده..."></textarea></div>
+<div class="actions" style="grid-column:1/-1"><button class="primary">حفظ العالم</button></div></form></div>
+<div style="margin-top:20px"><h2>العوالم المسجلة</h2><div id="universeList" class="grid"></div></div>
+</section>
+<section id="characters" class="view hidden">
+<div class="panel"><h2>إضافة شخصية</h2><div class="notice">كل شخصية لازم تتسجل داخل عالم محدد، وده اللي هيحدد ظهورها عند إنشاء القصص.</div>
+<form id="characterForm" class="grid">
+<div><label>اسم الشخصية *</label><input name="name" required></div><div><label>الاسم الحقيقي</label><input name="realName"></div>
+<div><label>العالم التابع له *</label><select name="universeId" class="universeSelect" required><option value="">اختر العالم أولاً</option></select></div>
+<div><label>نوع الشخصية</label><select name="type"><option>بطل</option><option>شرير</option><option>مضاد بطل</option><option>شخصية مساعدة</option><option>شخصية محايدة</option></select></div>
+<div><label>العمر</label><input name="age" placeholder="مثال: 28"></div><div><label>تاريخ الميلاد</label><input name="birth" type="date"></div>
+<div><label>الصورة (رابط)</label><input name="image" placeholder="رابط صورة اختياري"></div><div><label>الهوية السرية / الاسم المستعار</label><input name="alias"></div>
+<div><label>القدرات</label><textarea name="powers"></textarea></div><div><label>المهارات</label><textarea name="skills"></textarea></div>
+<div><label>الشخصية والصفات</label><textarea name="personality"></textarea></div><div><label>قصة النشأة والأصل</label><textarea name="origin"></textarea></div>
+<div><label>نقاط القوة</label><textarea name="strengths"></textarea></div><div><label>نقاط الضعف</label><textarea name="weaknesses"></textarea></div>
+<div><label>العلاقات والحلفاء</label><textarea name="relations"></textarea></div><div><label>الأعداء</label><textarea name="enemies"></textarea></div>
+<div style="grid-column:1/-1"><label>ملاحظات إضافية</label><textarea name="notes"></textarea></div>
+<div class="actions" style="grid-column:1/-1"><button class="primary">حفظ الشخصية</button></div></form></div>
+<div style="margin-top:20px"><h2>الشخصيات المسجلة</h2><div id="characterList" class="grid"></div></div>
+</section>
+<section id="stories" class="view hidden">
+<div class="panel"><h2>إضافة قصة</h2><div class="notice">اختار العالم أولاً، وبعدها هتظهر الشخصيات التابعة للعالم ده فقط.</div>
+<form id="storyForm" class="grid">
+<div><label>عنوان القصة *</label><input name="title" required></div><div><label>العالم التابع له القصة *</label><select name="universeId" id="storyUniverse" required><option value="">اختر العالم أولاً</option></select></div>
+<div><label>الشخصيات المشاركة</label><select name="characterIds" id="storyCharacters" multiple size="5"></select><small>يمكن اختيار أكثر من شخصية بالضغط على Ctrl أثناء الاختيار على الكمبيوتر.</small></div>
+<div><label>نوع القصة</label><select name="genre"><option>قصة رئيسية</option><option>قصة منفردة</option><option>قصة مشتركة</option><option>أصل شخصية</option><option>حدث خاص</option></select></div>
+<div><label>صورة الغلاف (رابط)</label><input name="image"></div><div><label>تاريخ الإصدار</label><input name="releaseDate" type="date"></div>
+<div style="grid-column:1/-1"><label>ملخص القصة</label><textarea name="summary"></textarea></div>
+<div style="grid-column:1/-1"><label>الأحداث والتفاصيل</label><textarea name="events"></textarea></div>
+<div style="grid-column:1/-1"><label>ملاحظات / ترتيب زمني</label><textarea name="notes"></textarea></div>
+<div class="actions" style="grid-column:1/-1"><button class="primary">حفظ القصة</button></div></form></div>
+<div style="margin-top:20px"><h2>القصص المسجلة</h2><div id="storyList" class="grid"></div></div>
+</section>
+</main><footer>INFINITY STUDIOS · Your worlds, your stories.</footer>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let db=JSON.parse(localStorage.getItem('infinity_v2_db')||'{"universes":[],"characters":[],"stories":[]}');
+const save=()=>localStorage.setItem('infinity_v2_db',JSON.stringify(db));
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const universeName=id=>db.universes.find(x=>x.id===id)?.name||'عالم غير معروف';
+function refresh(){
+ const opts='<option value="">اختر العالم أولاً</option>'+db.universes.map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('');
+ $$('.universeSelect').forEach(s=>{let v=s.value;s.innerHTML=opts;if(db.universes.some(u=>u.id===v))s.value=v});
+ let su=$('#storyUniverse'), old=su.value;su.innerHTML=opts;if(db.universes.some(u=>u.id===old))su.value=old;
+ updateStoryCharacters();
+ $('#universeList').innerHTML=db.universes.length?db.universes.map(u=>`<article class="item"><h3>${esc(u.name)}</h3><span class="tag">${esc(u.genre)}</span><p>${esc(u.description)}</p><small>${db.characters.filter(c=>c.universeId===u.id).length} شخصية · ${db.stories.filter(s=>s.universeId===u.id).length} قصة</small></article>`).join(''):'<div class="empty">لسه مفيش عوالم. ابدأ بإضافة أول عالم.</div>';
+ $('#characterList').innerHTML=db.characters.length?db.characters.map(c=>`<article class="item"><h3>${esc(c.name)}</h3><span class="tag">${esc(c.type)}</span><span class="tag">${esc(universeName(c.universeId))}</span><p class="muted">${esc(c.realName)}</p><p>${esc(c.origin)}</p></article>`).join(''):'<div class="empty">لسه مفيش شخصيات مسجلة.</div>';
+ $('#storyList').innerHTML=db.stories.length?db.stories.map(s=>`<article class="item"><h3>${esc(s.title)}</h3><span class="tag">${esc(universeName(s.universeId))}</span><p>${esc(s.summary)}</p><small>الشخصيات: ${(s.characterIds||[]).map(id=>esc(db.characters.find(c=>c.id===id)?.name||'')).filter(Boolean).join('، ')||'لم يتم تحديد شخصيات'}</small></article>`).join(''):'<div class="empty">لسه مفيش قصص مسجلة.</div>';
+}
+function updateStoryCharacters(){
+ const uid=$('#storyUniverse').value, list=db.characters.filter(c=>c.universeId===uid);
+ $('#storyCharacters').innerHTML=list.length?list.map(c=>`<option value="${c.id}">${esc(c.name)} — ${esc(c.type)}</option>`).join(''):'<option disabled>لا توجد شخصيات في هذا العالم حتى الآن</option>';
+}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));$$('.view').forEach(v=>v.classList.toggle('hidden',v.id!==b.dataset.tab));}));
+$('#universeForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));db.universes.push({...d,id:crypto.randomUUID()});save();e.target.reset();refresh();alert('تم حفظ العالم.');});
+$('#characterForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(!db.universes.some(u=>u.id===d.universeId))return alert('اختار العالم الأول.');db.characters.push({...d,id:crypto.randomUUID()});save();e.target.reset();refresh();alert('تم حفظ الشخصية وربطها بالعالم.');});
+$('#storyUniverse').addEventListener('change',updateStoryCharacters);
+$('#storyForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),d=Object.fromEntries(fd);d.characterIds=fd.getAll('characterIds');if(!db.universes.some(u=>u.id===d.universeId))return alert('اختار العالم الأول.');if(d.characterIds.some(id=>!db.characters.some(c=>c.id===id&&c.universeId===d.universeId)))return alert('فيه شخصية مش تابعة للعالم المختار.');db.stories.push({...d,id:crypto.randomUUID()});save();e.target.reset();refresh();alert('تم حفظ القصة وربطها بالعالم والشخصيات.');});
+refresh();
+</script></body></html>
